@@ -1,19 +1,17 @@
-<div align="center">
-
+<div align=center>
 <img src=".doc/images/banner.png" alt="Termix Connect banner" />
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-43853d.svg)](https://docs.termix.site/cli/installation/)
 
-**English** · [中文](README_zh.md)
-
+README LANGUAGES [ [**English**](README.md) | [中文](README_zh.md)  ]
 </div>
 
 # Termix Connect _(remote server administration for AI agents)_
 
 <img src=".doc/images/logo-bg.svg" width="150" align="right" alt="Termix Connect logo" />
 
-Use your AI agent to check disk usage, inspect service status, or restart a service or container on an SSH host registered in Termix. You can specify an authorization mode in your request or choose one when the task starts. The skill works with agents that support Agent Skills (`SKILL.md`) and can run local commands.
+Manage SSH hosts registered in Termix with any AI agent that supports Agent Skills (`SKILL.md`) and can run the Termix CLI. Ask it to transfer files over SFTP, inspect container logs, or restart a service. You choose which operations need approval. The agent shows each command and explains its purpose before running it.
 
 ## Features
 

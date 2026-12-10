@@ -1,13 +1,11 @@
-# Remote commands and interactive terminals
+# Shell and terminals
 
-## One command on a registered host
+## One command on a verified host
 
-Use the guard's `uptime`, `disk-usage`, `service-status` or `service-restart` action when it matches the request. For a fixed custom maintenance command on a verified host, use `--action custom --command-file <UTF-8-file> --purpose <description>`. Show all lines of the payload and use the preview/run procedure for the selected mode. The guard passes the command as one argument to `termix exec`. Both a saved login and an API key can authenticate this operation. [Guard examples](modes.md) · [Official execution guide](https://docs.termix.site/cli/commands/exec-and-ssh/#termix-exec)
+Use [guard](modes.md) action `uptime` or `disk-usage` for Unix diagnostics, or `service-status` / `service-restart` with `--resource <unit.service>` for systemd. For a fixed custom command use `--action custom --command-file <UTF-8-file> --purpose <description>`. Show every payload line before dispatch and keep credentials out of it.
 
-The CLI runs through the Snippets plugin. It creates a temporary snippet and attempts to remove it after use. Keep credentials out of the payload. Record a cleanup warning if one appears. Preserve the command's exit code and output. Exit 255 can signal a CLI or API failure. If a connection drops after dispatch, check the requested state before retrying. [CLI implementation](https://github.com/Termix-SSH/CLI/blob/v1.4.0/src/commands/exec.ts)
+`termix exec` accepts a saved login or API key. The CLI creates a temporary Snippets plugin entry and attempts cleanup. Report cleanup warnings and the remote exit status. Exit 255 can indicate a CLI/API failure. Check host state after a disconnect before retrying. [Execution guide](https://docs.termix.site/cli/commands/exec-and-ssh/#termix-exec) · [CLI implementation](https://github.com/Termix-SSH/CLI/blob/v1.4.0/src/commands/exec.ts)
 
-## Operator's terminal
+## Interactive SSH
 
-For an interactive shell, direct the operator to `termix ssh <hostId>` in their terminal using a saved interactive login. The CLI offers an initial working directory (`--path`), a named tmux session (`--tmux`) and an initial command (`--command`). Input, passphrases, and verification codes belong in that terminal. Hosts requiring a browser-based SSH sign-in use the Termix web app.
-
-SSH uses the terminal plugin and a session token. On a first connection, have the operator verify the host fingerprint. The CLI also documents `--trust-host-key` for first-use trust. A changed fingerprint needs separate verification. Keep the interactive session under operator control. For a finite agent task, return to the guarded single-host workflow above. [Official SSH guide](https://docs.termix.site/cli/commands/exec-and-ssh/#termix-ssh)
+The operator runs `termix ssh <hostId>` in their terminal with a saved session token and the SSH Terminal plugin. Options include `--path`, `--tmux` and `--command`. Verify the host fingerprint before first-use trust (`--trust-host-key`), and separately verify a changed fingerprint. Handle passphrase and MFA prompts in that terminal, browser-based SSH sign-in in the web app. [Official SSH guide](https://docs.termix.site/cli/commands/exec-and-ssh/#termix-ssh)

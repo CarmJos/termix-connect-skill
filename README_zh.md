@@ -1,9 +1,10 @@
-<div align="center">
-
+<div align=center>
 <img src=".doc/images/banner.png" alt="Termix Connect 项目横幅" />
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-43853d.svg)](https://docs.termix.site/cli/installation/)
+
+README LANGUAGES [ [English](README.md) | [**中文**](README_zh.md)  ]
 
 </div>
 
@@ -11,7 +12,7 @@
 
 <img src=".doc/images/logo-bg.svg" width="150" align="right" alt="Termix Connect 项目标识" />
 
-让您的 AI Agent 通过 Termix 连接已登记的 SSH 主机，检查磁盘占用、查看服务状态，或重启指定的服务和容器。您可以在提出任务时指定授权方式，也可以在任务开始时选择。本技能面向支持 Agent Skills（`SKILL.md`）并能运行本地命令的 Agent 。
+让支持 Agent Skills（`SKILL.md`）并能运行 Termix CLI 的 AI Agent 管理已登记的 SSH 主机。您可以让它通过 SFTP 传输文件、查看容器日志或重启服务。哪些操作需要批准由您决定。Agent 会在执行前展示每条命令并说明用途。
 
 ## 特性 & 优势
 
