@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Termix Connect</title>
+  <desc id="desc">A white T with an orange terminal prompt and a cable leading to an open port. Inspired by the Termix mark at https://termix.site/img/logo.svg.</desc>
+  <rect width="256" height="256" rx="55" fill="#141513"/>
+  <g fill="#fff">
+    <rect x="48" y="54" width="153" height="23" rx="11.5"/>
+    <path d="M115 76h21v116a10.5 10.5 0 0 1-21 0v-48l15-8v-24l-15-8z"/>
+  </g>
+  <g fill="#f59145">
+    <path d="m66 89 55 27v16l-55 27v-17l38-18-38-18z"/>
+    <path d="M132 170h24l19-19h9v12h-4l-19 19h-29z"/>
+    <path fill-rule="evenodd" d="M181 141h19a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4h-19a4 4 0 0 1-4-4v-23a4 4 0 0 1 4-4zm5 9v13h9v-13z"/>
+  </g>
+</svg>

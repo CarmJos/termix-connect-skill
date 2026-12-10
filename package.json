@@ -1,0 +1,23 @@
+{
+  "name": "@carmjos/termix-connect",
+  "version": "0.0.0",
+  "description": "Install the Termix Connect skill for AI agents.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarmJos/termix-connect-skill.git"
+  },
+  "bin": {
+    "termix-connect": "bin/termix-connect.mjs"
+  },
+  "files": [
+    "bin/",
+    "termix-connect/"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
