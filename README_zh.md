@@ -12,7 +12,9 @@ README LANGUAGES [ [English](README.md) | [**中文**](README_zh.md)  ]
 
 <img src=".doc/images/logo-bg.svg" width="150" align="right" alt="Termix Connect 项目标识" />
 
-让支持 Agent Skills（`SKILL.md`）并能运行 Termix CLI 的 AI Agent 管理已登记的 SSH 主机。您可以让它通过 SFTP 传输文件、查看容器日志或重启服务。哪些操作需要批准由您决定。Agent 会在执行前展示每条命令并说明用途。
+让支持 Agent Skills（`SKILL.md`）且能运行 Termix CLI 的 AI Agent 管理已登记的 SSH 主机。
+您可以使用此Skill，安排Agent通过 SFTP 传输文件、查看容器日志或重启服务。
+与此同时，哪些操作需要批准由您决定, Agent 会在执行前展示每条命令并说明用途。
 
 > [!CAUTION]
 > 本技能仅为 AI Agent 提供访问和操作服务器的能力。**由您对授予 Agent 的权限及其执行的操作负责。** 请仅授予当前任务所需的权限，并在批准高风险命令前仔细核对目标主机和可能的影响。
