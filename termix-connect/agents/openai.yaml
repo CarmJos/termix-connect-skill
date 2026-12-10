@@ -1,4 +1,4 @@
 interface:
   display_name: "Termix Connect"
-  short_description: "Manage Termix hosts with three authorization modes"
+  short_description: "Manage Termix hosts, files, containers and plugin operations"
   default_prompt: "Use $termix-connect to check disk usage on a host I manage through Termix."

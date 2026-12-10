@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "description": "Install the Termix Connect skill for AI agents.",
   "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/CarmJos/termix-connect-skill.git"

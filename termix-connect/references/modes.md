@@ -88,6 +88,8 @@ $statusCode = $LASTEXITCODE
 
 To include a fixed custom command in the initial grant, show its literal contents and purpose. Add `--command-file '.\nginx-check.txt'` to `full-access` for the authorized file. Repeat the option for additional files covered by the grant. Run it with `--action custom --command-file '.\nginx-check.txt' --purpose 'Check the nginx configuration syntax' --scope-id $grant.scopeId`. The guard checks the command content at dispatch. Commands outside the grant can use the ordinary one-time approval flow.
 
+To include a specific [file transfer](files.md), [container operation](containers.md) or [plugin action](plugins-ops.md), preview its UTF-8 JSON request, then show its paths, resource, parameters, purpose, and any upload digest. Once the operator has granted that request, pass the same file to `full-access` using `--files-request`, `--container-request` or `--plugin-op-request` respectively. Each option can be repeated. Dispatch with the appropriate `--action` and `--request-file`. The grant binds the planned operation, including upload contents. Editing the JSON to select a different resource or changing the upload requires a new authorization. Standard guard previews are local. An `ops run --dry-run` is a separate CLI request to the server.
+
 Full access has no automatic expiry. The default policy holds one persistent grant under the local OS account. For a grant explicitly limited to this task, use a fresh `@taskArgs` with `full-access --lifetime task` and include the same `@taskArgs` in every subsequent guard call. Keep the scope ID from the creation response and disarm it at task completion. Later `mode` calls omit that task's scope ID. Pass the ID to `preview --scope-id` for a task-authorized preview. To revoke the persistent grant shown above, run the following commands.
 
 ```powershell
@@ -139,5 +141,8 @@ If the guard reports a malformed policy, `disarm` restores approval mode. If it 
 | `docker-status` | Exact container ID | Check the selected container. |
 | `docker-restart` | Exact container ID | May interrupt traffic or jobs. The same grant permits `docker-status` on that container. |
 | `custom` | UTF-8 file passed via `--command-file` | Explain the literal payload. Automatic mode recognizes selected read-only diagnostics. Full access can cover fixed payloads included in the grant. |
+| `files` | JSON passed via `--request-file` | [List, display, transfer, create or delete](files.md). Only directory listings are routine. |
+| `container` | JSON passed via `--request-file` | [Inventory, logs and container lifecycle](containers.md). Only inventory is routine in Automatic. |
+| `plugin-op` | JSON passed via `--request-file` | [Submit a supported action on one host](plugins-ops.md). A dry run is routine. Changes and server-side approvals remain distinct. |
 
 Use the full 64-character hexadecimal container ID from inventory for that host. Use the guarded `docker-list` action under the applicable mode to obtain container inventory. For actions that grant access to data, plan how to minimize or redact output before running them.

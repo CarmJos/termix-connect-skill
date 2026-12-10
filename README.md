@@ -19,7 +19,8 @@ Use your AI agent to check disk usage, inspect service status, or restart a serv
 
 - **Host verification.** The agent checks the registered host ID, SSH address, port, and username so it can distinguish hosts that share a name across environments.
 - **Visible commands.** In every authorization mode, the agent shows you the command, the target host, and the purpose before it runs anything. Afterward, it reports the result, including failures and outcomes it could not verify.
-- **Common maintenance tasks.** Check uptime and disk usage, inspect or restart systemd services and Docker containers, or provide a custom command in a UTF-8 file.
+- **SFTP file management.** Browse directories, read short text files, transfer binary files, create directories, and move remote files to trash or delete them permanently. [File operations guide](termix-connect/references/files.md)
+- **Task guides.** Check disks and systemd services, read container logs, or change a container's state. The skill also has guides for host inventory, fleets, tunnels, accounts, and plugin actions. [Browse the task guides](termix-connect/SKILL.md#find-the-task-guide)
 
 ## Installation and setup
 
@@ -86,7 +87,7 @@ If your request doesn’t specify a mode, the agent asks “Which authorization 
 | --- | --- |
 | **Single authorization** | Before each operation. You review the command and its purpose, then approve it for one execution. |
 | **Automatic authorization (recommended)** | Before high-risk operations. Disk usage and service status checks run directly. Restarting a service or container requires approval. |
-| **Full access authorization** | Built-in operations and custom commands included in the grant run on the specified host without further approval. |
+| **Full access authorization** | Routine queries, built-in maintenance actions, and specific commands or requests included in the grant run on the selected host without further approval. |
 
 Your choice applies throughout the task. When you start a new task without specifying a mode, the agent asks again, even if that host already has a full access grant. Commands are shown exactly as written. Questions, explanations, and results are given in your language.
 
@@ -98,19 +99,25 @@ The agent explains that `systemctl is-active -- nginx.service` checks whether ng
 
 Automatic authorization also covers common read-only custom commands that the guard recognizes. If the guard cannot determine what a script will do, it treats the script as high risk. The agent shows you the full command and asks for one-time approval.
 
+### Browse a directory and download a file
+
+> $termix-connect Use automatic authorization to list /srv/reports on host 17, then download daily.csv to my current local directory as daily-17.csv.
+
+The agent lists the remote directory, then shows you the download command and both paths. The transfer starts after you approve it. If the destination already exists, the guard preserves the file and asks you to choose a new filename.
+
 ### Grant or revoke full access
 
 > Grant full access to host 17 on the current Termix instance. Check its disk usage and uptime.
 
 Since you chose full access, the agent explains that `df -h` shows filesystem usage and `uptime` shows how long the host has been running. It then runs both commands and reports the results.
 
-Full access covers built-in operations on that host in that Termix instance. By default, the grant stays active until you revoke it. You can reuse it by selecting full access for a later task. To limit the grant to the current task, say “for this task only” when granting access.
+By default, the host grant stays active until you revoke it. You can reuse it by selecting full access for a later task. To limit the grant to the current task, say “for this task only” when granting access.
 
-If your maintenance routine includes fixed custom commands, specify their command files when granting access. The agent can then run those commands again as long as their contents match. New or modified commands require one-time approval. The original host grant stays active.
+You can include specific custom commands, file transfers, container operations, or plugin actions in the grant. The agent can repeat those exact requests. An upload also binds the file contents, so changing the source file requires fresh approval.
 
 > Revoke full access to host 17 and ask for approval before each operation.
 
-After revocation, the agent asks for approval before each remaining operation in the task. For the full action list, grant scopes, and manual command examples, see the [operator reference](termix-connect/references/modes.md).
+After revocation, the agent asks for approval before each remaining operation in the task. Find execution instructions and official sources in the [task guides](termix-connect/SKILL.md#find-the-task-guide). For grant scopes and command examples, see the [authorization guide](termix-connect/references/modes.md).
 
 ## License
 
