@@ -1,0 +1,68 @@
+name: Publish Termix Connect
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    concurrency: release-${{ github.event.release.id }}
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@carmjos'
+          package-manager-cache: false
+
+      - name: Build the skill ZIP and npm installer
+        env:
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Expected a release tag such as v1.2.3 or v1.2.3-rc.1" >&2
+            exit 1
+          fi
+          npm version "$version" --no-git-tag-version --allow-same-version --ignore-scripts
+          [[ "$(node -p "require('./package.json').version")" == "$version" ]]
+
+          git archive --format=zip --output="$RUNNER_TEMP/termix-connect.zip" HEAD termix-connect/
+          packed=$(npm pack --ignore-scripts --silent --pack-destination "$RUNNER_TEMP")
+          mv "$RUNNER_TEMP/$packed" "$RUNNER_TEMP/termix-connect-installer.tgz"
+
+          tag=latest
+          if [[ "$PRERELEASE" == true || "$version" == *-* ]]; then
+            tag=next
+          fi
+          echo "NPM_DIST_TAG=$tag" >> "$GITHUB_ENV"
+
+      - name: Publish the installer to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          tarball="$RUNNER_TEMP/termix-connect-installer.tgz"
+          if ! npm publish "$tarball" --ignore-scripts --tag "$NPM_DIST_TAG"; then
+            # npm versions are immutable. A retry may have already published this tarball.
+            package=$(node -p "const p = require('./package.json'); p.name + '@' + p.version")
+            published_hash=$(npm view "$package" dist.shasum --prefer-online)
+            echo "$published_hash  $tarball" | sha1sum --check
+            echo "$package was already published with identical contents."
+          fi
+
+      - name: Attach the ZIP and the published installer to this release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            "$RUNNER_TEMP/termix-connect.zip" "$RUNNER_TEMP/termix-connect-installer.tgz"
