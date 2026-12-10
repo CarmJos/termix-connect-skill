@@ -13,6 +13,11 @@ README LANGUAGES [ [**English**](README.md) | [中文](README_zh.md)  ]
 
 Manage SSH hosts registered in Termix with any AI agent that supports Agent Skills (`SKILL.md`) and can run the Termix CLI. Ask it to transfer files over SFTP, inspect container logs, or restart a service. You choose which operations need approval. The agent shows each command and explains its purpose before running it.
 
+> [!CAUTION]
+> This skill lets an AI agent access and manage your servers. **You are responsible for the permissions you grant and the actions your agent takes.** Grant only the access needed for the task. Before approving a high-risk command, check which host it targets and what it could affect.
+>
+> This project does not guarantee the safety of agent actions or accept liability for any resulting data loss, service interruptions, or other damage.
+
 ## Features
 
 - **Host verification.** The agent checks the registered host ID, SSH address, port, and username so it can distinguish hosts that share a name across environments.
